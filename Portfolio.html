@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Aayush Bhadbhade — AI Engineer</title>
+  <link rel="stylesheet" href="portfolio.css">
+</head>
+<body>
+  <div class="bg-glow"></div>
+  <div class="bg-grid"></div>
+  <div class="bg-grain"></div>
+
+  <div id="root"></div>
+
+  <script src="https://unpkg.com/react@18.3.1/umd/react.development.js" integrity="sha384-hD6/rw4ppMLGNu3tX5cjIb+uRZ7UkRJ6BPkLpg4hAu/6onKUg4lLsHAs9EBPT82L" crossorigin="anonymous"></script>
+  <script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js" integrity="sha384-u6aeetuaXnQ38mYT8rp6sbXaQe3NL9t+IBXmnYxwkUI2Hw4bsp2Wvmx4yRQF1uAm" crossorigin="anonymous"></script>
+  <script src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js" integrity="sha384-m08KidiNqLdpJqLq95G/LEi8Qvjl/xUYll3QILypMoQ65QorJ9Lvtp2RXYGBFj1y" crossorigin="anonymous"></script>
+
+  <script type="text/babel" src="tweaks-panel.jsx"></script>
+  <script type="text/babel" src="components/effects.jsx"></script>
+  <script type="text/babel" src="components/covers.jsx"></script>
+  <script type="text/babel" src="components/sections.jsx"></script>
+  <script type="text/babel" src="components/chrome.jsx"></script>
+
+  <script type="text/babel" data-presets="env,react">
+    const TWEAK_DEFAULTS = /*EDITMODE-BEGIN*/{
+      "accent": "#4d8cff",
+      "displayFont": "JetBrains",
+      "background": "grid",
+      "theme": "dark"
+    }/*EDITMODE-END*/;
+
+    const FONT_OPTIONS = {
+      "Inter":         { stack: '"Inter Variable","Inter",-apple-system,system-ui,sans-serif', weight: 510, tracking: -2.2, googleHref: null },
+      "Space Grotesk": { stack: '"Space Grotesk","Inter Variable",sans-serif', weight: 600, tracking: -2.0, googleHref: "https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&display=swap" },
+      "JetBrains":     { stack: '"JetBrains Mono","Berkeley Mono",monospace', weight: 500, tracking: -1.6, googleHref: "https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&display=swap" },
+      "Instrument":    { stack: '"Instrument Serif",serif', weight: 400, tracking: -2.4, googleHref: "https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&display=swap" },
+    };
+
+    function App() {
+      const [t, setTweak] = useTweaks(TWEAK_DEFAULTS);
+      const [theme, setTheme] = React.useState(t.theme || "dark");
+      const [cmdOpen, setCmdOpen] = React.useState(false);
+
+      // Apply theme
+      React.useEffect(() => {
+        document.documentElement.setAttribute("data-theme", theme);
+        setTweak("theme", theme);
+      }, [theme]);
+
+      // Apply accent
+      React.useEffect(() => {
+        const root = document.documentElement;
+        root.style.setProperty("--accent", t.accent);
+        // derive hover + soft + glow
+        root.style.setProperty("--accent-hover", t.accent);
+        root.style.setProperty("--accent-soft", `color-mix(in srgb, ${t.accent} 14%, transparent)`);
+        root.style.setProperty("--accent-glow", `color-mix(in srgb, ${t.accent} 22%, transparent)`);
+      }, [t.accent]);
+
+      // Apply font
+      React.useEffect(() => {
+        const opt = FONT_OPTIONS[t.displayFont] || FONT_OPTIONS.Inter;
+        // ensure google font link
+        if (opt.googleHref) {
+          const id = "tw-google-font";
+          let link = document.getElementById(id);
+          if (!link) { link = document.createElement("link"); link.id = id; link.rel = "stylesheet"; document.head.appendChild(link); }
+          if (link.href !== opt.googleHref) link.href = opt.googleHref;
+        }
+        const root = document.documentElement;
+        root.style.setProperty("--font-display", opt.stack);
+        // Apply on display-class headings
+        document.querySelectorAll(".hero-headline, .section-title, .project-title").forEach(el => {
+          el.style.fontFamily = opt.stack;
+        });
+      }, [t.displayFont]);
+
+      // Background
+      React.useEffect(() => {
+        const grid = document.querySelector(".bg-grid");
+        const grain = document.querySelector(".bg-grain");
+        if (grid) grid.style.display = (t.background === "grid" || t.background === "both") ? "block" : "none";
+        if (grain) grain.style.display = (t.background === "grain" || t.background === "both") ? "block" : "none";
+      }, [t.background]);
+
+      // ⌘K
+      React.useEffect(() => {
+        const onKey = (e) => {
+          if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "k") {
+            e.preventDefault(); setCmdOpen(o => !o);
+          }
+        };
+        window.addEventListener("keydown", onKey);
+        return () => window.removeEventListener("keydown", onKey);
+      }, []);
+
+      return (
+        <div className="page">
+          <Nav theme={theme} setTheme={setTheme} openCmd={() => setCmdOpen(true)} />
+          <Hero openCmd={() => setCmdOpen(true)} />
+          <About photo="assets/photo.jpg" />
+          <Projects />
+          <Skills />
+          <Contact />
+          <footer className="footer">
+            <div className="container" style={{ display: "flex", justifyContent: "space-between", width: "100%" }}>
+              <span>© 2026 Aayush Bhadbhade</span>
+              <span>Built with React · Designed in the dark</span>
+            </div>
+          </footer>
+
+          <CommandPalette open={cmdOpen} onClose={() => setCmdOpen(false)} />
+
+          <TweaksPanel title="Tweaks">
+            <TweakSection label="Accent" />
+            <TweakColor label="Accent color" value={t.accent} onChange={(v) => setTweak("accent", v)} />
+            <div style={{ display: "flex", gap: 6, flexWrap: "wrap" }}>
+              {[
+                ["Electric blue", "#4d8cff"],
+                ["Indigo", "#7170ff"],
+                ["Emerald", "#10b981"],
+                ["Amber", "#f59e0b"],
+                ["Rose", "#f43f5e"],
+                ["Cyan", "#22d3ee"],
+              ].map(([n, c]) => (
+                <button key={n} title={n} onClick={() => setTweak("accent", c)} style={{
+                  width: 22, height: 22, borderRadius: 6, border: t.accent === c ? "2px solid #29261b" : "1px solid rgba(0,0,0,0.15)",
+                  background: c, cursor: "pointer", padding: 0,
+                }} />
+              ))}
+            </div>
+
+            <TweakSection label="Typography" />
+            <TweakSelect label="Display font" value={t.displayFont} options={["Inter","Space Grotesk","JetBrains","Instrument"]} onChange={(v) => setTweak("displayFont", v)} />
+
+            <TweakSection label="Background" />
+            <TweakRadio label="Pattern" value={t.background} options={["grid","grain","both","none"]} onChange={(v) => setTweak("background", v)} />
+
+            <TweakSection label="Theme" />
+            <TweakRadio label="Mode" value={theme} options={["dark","light"]} onChange={setTheme} />
+          </TweaksPanel>
+        </div>
+      );
+    }
+
+    ReactDOM.createRoot(document.getElementById("root")).render(<App />);
+  </script>
+</body>
+</html>

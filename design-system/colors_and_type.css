@@ -1,0 +1,215 @@
+/* ============================================================
+   Colors & Type — Linear-inspired Design System
+   ============================================================
+   Fonts: Inter Variable (primary), Berkeley Mono (mono fallback).
+   OpenType features "cv01" and "ss03" are enabled globally.
+   ============================================================ */
+
+/* --- Fonts (see fonts/README.md) --------- */
+@import url("https://rsms.me/inter/inter.css");
+@import url("https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&display=swap");
+
+/* Berkeley Mono — loaded when the .woff2 files are present in fonts/.
+   Falls back to JetBrains Mono via the --font-mono stack otherwise. */
+@font-face {
+  font-family: "Berkeley Mono";
+  src: url("./fonts/BerkeleyMono-Regular.woff2") format("woff2");
+  font-weight: 400;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Berkeley Mono";
+  src: url("./fonts/BerkeleyMono-Medium.woff2") format("woff2");
+  font-weight: 500 510;
+  font-display: swap;
+}
+
+:root {
+  /* ---------- Background surfaces ---------- */
+  --bg-marketing: #08090a;       /* page / marketing black */
+  --bg-marketing-deep: #010102;  /* deepest flat canvas */
+  --bg-panel: #0f1011;           /* sidebars, panels */
+  --bg-surface: #191a1b;         /* cards, dropdowns */
+  --bg-surface-2: #28282c;       /* hover / slightly elevated */
+
+  /* ---------- Translucent surface stack (on dark) ---------- */
+  --surface-00: rgba(255,255,255,0.02);
+  --surface-01: rgba(255,255,255,0.03);
+  --surface-02: rgba(255,255,255,0.04);
+  --surface-03: rgba(255,255,255,0.05);
+  --surface-04: rgba(255,255,255,0.08);
+
+  /* ---------- Text / foreground ---------- */
+  --fg-1: #f7f8f8;   /* primary text (near white) */
+  --fg-2: #d0d6e0;   /* secondary / body */
+  --fg-3: #8a8f98;   /* tertiary / muted */
+  --fg-4: #62666d;   /* quaternary / disabled */
+  --fg-on-accent: #ffffff;
+
+  /* ---------- Brand & accent ---------- */
+  --brand-indigo: #5e6ad2;       /* primary CTA background */
+  --accent-violet: #7170ff;      /* interactive accent */
+  --accent-hover: #828fff;       /* hover state */
+  --security-lavender: #7a7fad;
+
+  /* ---------- Status ---------- */
+  --status-green: #27a644;
+  --status-emerald: #10b981;
+
+  /* ---------- Borders ---------- */
+  --border-subtle: rgba(255,255,255,0.05);
+  --border-standard: rgba(255,255,255,0.08);
+  --border-solid-1: #23252a;
+  --border-solid-2: #34343a;
+  --border-solid-3: #3e3e44;
+  --line-tint: #141516;
+  --line-tertiary: #18191a;
+
+  /* ---------- Light-mode neutrals (rare) ---------- */
+  --light-bg: #f7f8f8;
+  --light-surface: #f3f4f5;
+  --light-surface-2: #f5f6f7;
+  --light-border: #d0d6e0;
+  --light-border-alt: #e6e6e6;
+  --white: #ffffff;
+
+  /* ---------- Overlay ---------- */
+  --overlay-primary: rgba(0,0,0,0.85);
+
+  /* ---------- Radii ---------- */
+  --radius-micro: 2px;
+  --radius-sm: 4px;
+  --radius-md: 6px;
+  --radius-card: 8px;
+  --radius-panel: 12px;
+  --radius-lg: 22px;
+  --radius-pill: 9999px;
+  --radius-circle: 50%;
+
+  /* ---------- Spacing scale (8px base w/ optical micro-adj) ---------- */
+  --space-1: 1px;
+  --space-2: 4px;
+  --space-3: 7px;   /* optical */
+  --space-4: 8px;
+  --space-5: 11px;  /* optical */
+  --space-6: 12px;
+  --space-7: 16px;
+  --space-8: 19px;  /* optical */
+  --space-9: 20px;
+  --space-10: 22px;
+  --space-11: 24px;
+  --space-12: 28px;
+  --space-13: 32px;
+  --space-14: 35px;
+
+  /* ---------- Shadows & elevation ---------- */
+  --shadow-subtle: rgba(0,0,0,0.03) 0px 1.2px 0px 0px;
+  --shadow-ring: rgba(0,0,0,0.2) 0px 0px 0px 1px;
+  --shadow-inset: rgba(0,0,0,0.2) 0px 0px 12px 0px inset;
+  --shadow-elevated: rgba(0,0,0,0.4) 0px 2px 4px;
+  --shadow-focus: rgba(0,0,0,0.1) 0px 4px 12px;
+  --shadow-dialog:
+    rgba(0,0,0,0) 0px 8px 2px,
+    rgba(0,0,0,0.01) 0px 5px 2px,
+    rgba(0,0,0,0.04) 0px 3px 2px,
+    rgba(0,0,0,0.07) 0px 1px 1px,
+    rgba(0,0,0,0.08) 0px 0px 1px;
+
+  /* ---------- Type: families ---------- */
+  --font-sans: "Inter Variable", "Inter", "SF Pro Display",
+               -apple-system, system-ui, "Segoe UI", Roboto,
+               Oxygen, Ubuntu, Cantarell, "Open Sans",
+               "Helvetica Neue", sans-serif;
+  --font-mono: "Berkeley Mono", "JetBrains Mono",
+               ui-monospace, "SF Mono", Menlo, monospace;
+
+  --font-features: "cv01", "ss03";
+
+  /* ---------- Type: role tokens (size / weight / line-height / tracking) ---------- */
+  /* Display */
+  --display-xl-size: 72px;   --display-xl-weight: 510; --display-xl-lh: 1.00; --display-xl-tracking: -1.584px;
+  --display-lg-size: 64px;   --display-lg-weight: 510; --display-lg-lh: 1.00; --display-lg-tracking: -1.408px;
+  --display-size:    48px;   --display-weight: 510;    --display-lh: 1.00;    --display-tracking: -1.056px;
+  /* Headings */
+  --h1-size: 32px;           --h1-weight: 400;         --h1-lh: 1.13;         --h1-tracking: -0.704px;
+  --h2-size: 24px;           --h2-weight: 400;         --h2-lh: 1.33;         --h2-tracking: -0.288px;
+  --h3-size: 20px;           --h3-weight: 590;         --h3-lh: 1.33;         --h3-tracking: -0.24px;
+  /* Body */
+  --body-lg-size: 18px;      --body-lg-weight: 400;    --body-lg-lh: 1.60;    --body-lg-tracking: -0.165px;
+  --body-em-size: 17px;      --body-em-weight: 590;    --body-em-lh: 1.60;    --body-em-tracking: 0;
+  --body-size: 16px;         --body-weight: 400;       --body-lh: 1.50;       --body-tracking: 0;
+  --body-md-size: 16px;      --body-md-weight: 510;    --body-md-lh: 1.50;    --body-md-tracking: 0;
+  --body-sb-size: 16px;      --body-sb-weight: 590;    --body-sb-lh: 1.50;    --body-sb-tracking: 0;
+  /* Small */
+  --small-size: 15px;        --small-weight: 400;      --small-lh: 1.60;      --small-tracking: -0.165px;
+  --small-md-size: 15px;     --small-md-weight: 510;   --small-md-lh: 1.60;   --small-md-tracking: -0.165px;
+  --small-sb-size: 15px;     --small-sb-weight: 590;   --small-sb-lh: 1.60;   --small-sb-tracking: -0.165px;
+  --small-lt-size: 15px;     --small-lt-weight: 300;   --small-lt-lh: 1.47;   --small-lt-tracking: -0.165px;
+  /* Caption / label */
+  --caption-lg-size: 14px;   --caption-lg-weight: 510; --caption-lg-lh: 1.50; --caption-lg-tracking: -0.182px;
+  --caption-size: 13px;      --caption-weight: 400;    --caption-lh: 1.50;    --caption-tracking: -0.13px;
+  --label-size: 12px;        --label-weight: 510;      --label-lh: 1.40;      --label-tracking: 0;
+  --micro-size: 11px;        --micro-weight: 510;      --micro-lh: 1.40;      --micro-tracking: 0;
+  --tiny-size: 10px;         --tiny-weight: 510;       --tiny-lh: 1.50;       --tiny-tracking: -0.15px;
+}
+
+/* ============================================================
+   Base reset + global type application
+   ============================================================ */
+html, body {
+  background: var(--bg-marketing);
+  color: var(--fg-1);
+  font-family: var(--font-sans);
+  font-feature-settings: var(--font-features);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+  margin: 0;
+}
+
+* {
+  font-feature-settings: var(--font-features);
+  box-sizing: border-box;
+}
+
+/* ============================================================
+   Semantic element styles
+   ============================================================ */
+.display-xl, .display-xl * { font-size: var(--display-xl-size); font-weight: var(--display-xl-weight); line-height: var(--display-xl-lh); letter-spacing: var(--display-xl-tracking); }
+.display-lg { font-size: var(--display-lg-size); font-weight: var(--display-lg-weight); line-height: var(--display-lg-lh); letter-spacing: var(--display-lg-tracking); }
+.display    { font-size: var(--display-size);    font-weight: var(--display-weight);    line-height: var(--display-lh);    letter-spacing: var(--display-tracking); }
+
+h1, .h1 { font-size: var(--h1-size); font-weight: var(--h1-weight); line-height: var(--h1-lh); letter-spacing: var(--h1-tracking); color: var(--fg-1); margin: 0; }
+h2, .h2 { font-size: var(--h2-size); font-weight: var(--h2-weight); line-height: var(--h2-lh); letter-spacing: var(--h2-tracking); color: var(--fg-1); margin: 0; }
+h3, .h3 { font-size: var(--h3-size); font-weight: var(--h3-weight); line-height: var(--h3-lh); letter-spacing: var(--h3-tracking); color: var(--fg-1); margin: 0; }
+
+p, .body   { font-size: var(--body-size);    font-weight: var(--body-weight);    line-height: var(--body-lh);    letter-spacing: var(--body-tracking);    color: var(--fg-2); }
+.body-lg   { font-size: var(--body-lg-size); font-weight: var(--body-lg-weight); line-height: var(--body-lg-lh); letter-spacing: var(--body-lg-tracking); color: var(--fg-2); }
+.body-em   { font-size: var(--body-em-size); font-weight: var(--body-em-weight); line-height: var(--body-em-lh); }
+.body-md   { font-size: var(--body-md-size); font-weight: var(--body-md-weight); }
+.body-sb   { font-size: var(--body-sb-size); font-weight: var(--body-sb-weight); }
+
+.small    { font-size: var(--small-size);    font-weight: var(--small-weight);    line-height: var(--small-lh);    letter-spacing: var(--small-tracking);    color: var(--fg-3); }
+.small-md { font-size: var(--small-md-size); font-weight: var(--small-md-weight); line-height: var(--small-md-lh); letter-spacing: var(--small-md-tracking); }
+.small-sb { font-size: var(--small-sb-size); font-weight: var(--small-sb-weight); }
+.small-lt { font-size: var(--small-lt-size); font-weight: var(--small-lt-weight); }
+
+.caption-lg { font-size: var(--caption-lg-size); font-weight: var(--caption-lg-weight); line-height: var(--caption-lg-lh); letter-spacing: var(--caption-lg-tracking); color: var(--fg-3); }
+.caption    { font-size: var(--caption-size);    font-weight: var(--caption-weight);    line-height: var(--caption-lh);    letter-spacing: var(--caption-tracking);    color: var(--fg-3); }
+.label      { font-size: var(--label-size);      font-weight: var(--label-weight);      line-height: var(--label-lh); }
+.micro      { font-size: var(--micro-size);      font-weight: var(--micro-weight);      line-height: var(--micro-lh); }
+.tiny       { font-size: var(--tiny-size);       font-weight: var(--tiny-weight);       line-height: var(--tiny-lh);       letter-spacing: var(--tiny-tracking); }
+
+code, kbd, samp, pre, .mono {
+  font-family: var(--font-mono);
+  font-feature-settings: normal;
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+a {
+  color: var(--accent-violet);
+  text-decoration: none;
+  transition: color 120ms ease;
+}
+a:hover { color: var(--accent-hover); }
